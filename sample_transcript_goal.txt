@@ -1,0 +1,7 @@
+[0.0-4.0] Speaker A: Let us use this meeting to confirm the launch plan and identify any blockers.
+[4.1-9.0] Speaker B: I agree. We need to finalize the customer email by Friday and I will own that.
+[9.1-14.0] Speaker C: The only issue is that the analytics dashboard is still unclear and may delay reporting.
+[14.1-18.0] Speaker A: Good. What action would resolve that blocker?
+[18.1-24.0] Speaker C: I can follow up with data engineering today and confirm the dashboard status by Monday.
+[24.1-28.0] Speaker D: I will update the support notes after the email is approved.
+[28.1-32.0] Speaker B: Decision confirmed. We will launch after analytics validation.

@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-04-17T08:49:27",
+  "meeting_id": "sample-audio",
+  "meeting_type": "goal-oriented",
+  "pis_score": 4.45,
+  "verdict": "Moderately productive",
+  "score_components": {
+    "sentiment": 0.2,
+    "action_density": 3.75,
+    "decision_density": 2.0,
+    "participation_balance": 1.5,
+    "blocker_penalty": -3.0,
+    "filler_penalty": -0.0,
+    "hierarchy_penalty": -0.0
+  },
+  "meeting_metrics": {
+    "speaker_count": 1,
+    "duration_minutes_estimate": 0.78,
+    "participation_balance": 1.0,
+    "total_actions": 8,
+    "total_blockers": 2,
+    "total_decisions": 4,
+    "total_questions": 1,
+    "avg_sentiment": 0.1,
+    "avg_filler_ratio": 0.0,
+    "hierarchy_pressure": 0.0
+  },
+  "speakers": {
+    "Speaker 1": {
+      "role": "unknown",
+      "word_count": 100,
+      "turn_count": 7,
+      "talk_seconds": 47.0,
+      "sentiment": 0.1,
+      "questions": 1,
+      "actions": 8,
+      "blockers": 2,
+      "decisions": 4,
+      "filler_ratio": 0.0,
+      "interruption_risk": 0.0
+    }
+  },
+  "outcome_realism": {
+    "status": "plausible",
+    "reason": "The transcript contains enough concrete exchange signals for the verdict to be treated as a realistic first-pass estimate."
+  }
+}

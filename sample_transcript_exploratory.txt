@@ -1,0 +1,6 @@
+[0.0-5.0] Speaker A: Today is exploratory, so I want us to ask what problem the tool should really solve.
+[5.1-12.0] Speaker C: What if the main issue is not meeting length but unclear ownership after the meeting?
+[12.1-18.0] Speaker D: I agree, and I wonder whether silence from junior people changes the transcript interpretation.
+[18.1-24.0] Speaker B: That is useful. We should not decide too early, but we can compare three possible scoring models.
+[24.1-30.0] Speaker A: Good question. What evidence would tell us whether a meeting was real progress or make-work?
+[30.1-36.0] Speaker C: We can track whether the same decision comes back next week, because reopened decisions signal weak outcomes.

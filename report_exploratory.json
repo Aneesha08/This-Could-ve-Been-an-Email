@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-04-16T18:34:48",
+  "meeting_id": "sample_transcript_exploratory",
+  "meeting_type": "exploratory",
+  "pis_score": 0.79,
+  "verdict": "Low productivity / ambiguous",
+  "score_components": {
+    "sentiment": 0.166,
+    "useful_questions": 3.0,
+    "participation_balance": 0.922,
+    "premature_decision_penalty": -0.9,
+    "blocker_penalty": -2.4,
+    "filler_penalty": -0.0,
+    "hierarchy_penalty": -0.0
+  },
+  "meeting_metrics": {
+    "speaker_count": 4,
+    "duration_minutes_estimate": 0.59,
+    "participation_balance": 0.461,
+    "total_actions": 3,
+    "total_blockers": 2,
+    "total_decisions": 1,
+    "total_questions": 2,
+    "avg_sentiment": 0.083,
+    "avg_filler_ratio": 0.0,
+    "hierarchy_pressure": 0.0
+  },
+  "speakers": {
+    "Speaker A": {
+      "role": "facilitator",
+      "word_count": 32,
+      "turn_count": 2,
+      "talk_seconds": 10.9,
+      "sentiment": 0.177,
+      "questions": 1,
+      "actions": 0,
+      "blockers": 0,
+      "decisions": 0,
+      "filler_ratio": 0.0,
+      "interruption_risk": 0.0
+    },
+    "Speaker C": {
+      "role": "expert",
+      "word_count": 32,
+      "turn_count": 2,
+      "talk_seconds": 12.8,
+      "sentiment": -0.354,
+      "questions": 1,
+      "actions": 1,
+      "blockers": 2,
+      "decisions": 1,
+      "filler_ratio": 0.0,
+      "interruption_risk": 0.0
+    },
+    "Speaker D": {
+      "role": "participant",
+      "word_count": 14,
+      "turn_count": 1,
+      "talk_seconds": 5.9,
+      "sentiment": 0.267,
+      "questions": 0,
+      "actions": 0,
+      "blockers": 0,
+      "decisions": 0,
+      "filler_ratio": 0.0,
+      "interruption_risk": 0.0
+    },
+    "Speaker B": {
+      "role": "manager",
+      "word_count": 17,
+      "turn_count": 1,
+      "talk_seconds": 5.9,
+      "sentiment": 0.243,
+      "questions": 0,
+      "actions": 2,
+      "blockers": 0,
+      "decisions": 0,
+      "filler_ratio": 0.0,
+      "interruption_risk": 0.0
+    }
+  },
+  "outcome_realism": {
+    "status": "plausible",
+    "reason": "The transcript contains enough concrete exchange signals for the verdict to be treated as a realistic first-pass estimate."
+  }
+}

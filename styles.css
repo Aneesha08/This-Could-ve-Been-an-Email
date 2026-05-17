@@ -1,0 +1,183 @@
+:root {
+  --bg: #f4efe4;
+  --panel: #fffaf0;
+  --grid: #d9cfba;
+  --cell: #f8f3e7;
+  --snake: #3f7d20;
+  --snake-head: #24560e;
+  --food: #c64a31;
+  --text: #2d261d;
+  --muted: #6f6557;
+  --button: #2d261d;
+  --button-text: #fffaf0;
+  --shadow: 0 18px 40px rgba(45, 38, 29, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #efe6d2 0%, var(--bg) 100%);
+  color: var(--text);
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.panel {
+  width: min(100%, 520px);
+  background: var(--panel);
+  border: 1px solid rgba(45, 38, 29, 0.1);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.panel__header,
+.controls,
+.scoreboard,
+.dpad__middle {
+  display: flex;
+  align-items: center;
+}
+
+.panel__header,
+.controls {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eyebrow,
+.status,
+.help {
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+}
+
+.scoreboard {
+  gap: 10px;
+  background: rgba(45, 38, 29, 0.06);
+  padding: 10px 14px;
+  border-radius: 999px;
+}
+
+.scoreboard span {
+  font-size: 0.9rem;
+}
+
+.scoreboard strong {
+  font-size: 1.25rem;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 16px 0;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 3px;
+  padding: 10px;
+  border-radius: 18px;
+  background: var(--grid);
+  aspect-ratio: 1 / 1;
+}
+
+.cell {
+  background: var(--cell);
+  border-radius: 5px;
+}
+
+.cell--snake {
+  background: var(--snake);
+}
+
+.cell--head {
+  background: var(--snake-head);
+}
+
+.cell--food {
+  background: var(--food);
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: var(--button);
+  color: var(--button-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(198, 74, 49, 0.4);
+  outline-offset: 2px;
+}
+
+.controls {
+  margin-top: 18px;
+}
+
+.dpad {
+  margin-top: 18px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.dpad__middle {
+  gap: 10px;
+}
+
+.dpad__button {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  font-size: 1.2rem;
+}
+
+.help {
+  margin: 18px 0 0;
+  padding-left: 18px;
+}
+
+.help li + li {
+  margin-top: 8px;
+}
+
+@media (max-width: 560px) {
+  .panel {
+    padding: 18px;
+  }
+
+  .panel__header,
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .scoreboard {
+    justify-content: center;
+  }
+}

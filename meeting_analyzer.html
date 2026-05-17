@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meeting Productivity Analyzer</title>
+  <link rel="stylesheet" href="./meeting_styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="workspace" aria-labelledby="app-title">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI meeting analysis</p>
+          <h1 id="app-title">Meeting Productivity Analyzer</h1>
+        </div>
+        <div class="topbar-actions">
+          <fieldset class="mode-toggle">
+            <legend>View</legend>
+            <label>
+              <input type="radio" name="view-mode" value="demo" checked>
+              <span>Demo</span>
+            </label>
+            <label>
+              <input type="radio" name="view-mode" value="technical">
+              <span>Technical</span>
+            </label>
+          </fieldset>
+          <div class="score-tile" aria-live="polite">
+            <span>PIS</span>
+            <strong id="score">--</strong>
+          </div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <form class="input-panel" id="analysis-form">
+          <div class="field-row">
+            <label for="meeting-id">Meeting ID</label>
+            <input id="meeting-id" name="meeting-id" type="text" value="test-meeting-01">
+          </div>
+
+          <fieldset class="segmented">
+            <legend>Meeting Type</legend>
+            <label>
+              <input type="radio" name="meeting-type" value="goal-oriented" checked>
+              <span>Goal</span>
+            </label>
+            <label>
+              <input type="radio" name="meeting-type" value="exploratory">
+              <span>Explore</span>
+            </label>
+          </fieldset>
+
+          <label class="file-control file-control--wide" for="audio-file">
+            <span>Audio Upload</span>
+            <input id="audio-file" type="file" accept="audio/*,video/*">
+          </label>
+
+          <div class="field-row advanced-input">
+            <label for="roles-json">Speaker Roles JSON</label>
+            <textarea id="roles-json" rows="6">{
+  "Speaker A": "facilitator",
+  "Speaker B": "manager",
+  "Speaker C": "expert",
+  "Speaker D": "participant"
+}</textarea>
+          </div>
+
+          <div class="field-row advanced-input">
+            <label for="transcript">Speaker-Labeled Transcript</label>
+            <textarea id="transcript" rows="14">[0.0-4.0] Speaker A: Let us use this meeting to confirm the launch plan and identify any blockers.
+[4.1-9.0] Speaker B: I agree. We need to finalize the customer email by Friday and I will own that.
+[9.1-14.0] Speaker C: The only issue is that the analytics dashboard is still unclear and may delay reporting.
+[14.1-18.0] Speaker A: Good. What action would resolve that blocker?
+[18.1-24.0] Speaker C: I can follow up with data engineering today and confirm the dashboard status by Monday.
+[24.1-28.0] Speaker D: I will update the support notes after the email is approved.
+[28.1-32.0] Speaker B: Decision confirmed. We will launch after analytics validation.</textarea>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary">Analyze</button>
+            <button type="button" id="transcribe-audio" disabled>Transcribe Audio</button>
+            <button type="button" id="export-transcript-pdf">Transcript PDF</button>
+            <button type="button" id="load-goal">Goal Sample</button>
+            <button type="button" id="load-explore">Explore Sample</button>
+          </div>
+
+          <p class="notice" id="notice" role="status"></p>
+        </form>
+
+        <section class="results" aria-label="Analysis results">
+          <section class="demo-panel" aria-labelledby="demo-title">
+            <div class="demo-hero">
+              <div>
+                <h2 id="demo-title">Transcript as a Cognitive and Social Trace</h2>
+                <p id="demo-claim">Run an analysis to generate a project-ready interpretation.</p>
+              </div>
+              <div class="demo-score">
+                <span>Current PIS</span>
+                <strong id="demo-score">--</strong>
+                <small id="demo-verdict">Waiting for analysis</small>
+              </div>
+            </div>
+            <div class="demo-actions">
+              <button type="button" id="export-demo-pdf">Export Demo PDF</button>
+            </div>
+            <div class="demo-grid">
+              <article>
+                <span>Role Hierarchy</span>
+                <strong id="demo-role">--</strong>
+                <p id="demo-role-copy">Speaker roles will be interpreted after analysis.</p>
+              </article>
+              <article>
+                <span>Collaboration Pattern</span>
+                <strong id="demo-pattern">--</strong>
+                <p id="demo-pattern-copy">Actions, questions, blockers, and participation will determine the pattern.</p>
+              </article>
+              <article>
+                <span>Outcome Realism</span>
+                <strong id="demo-realism">--</strong>
+                <p id="demo-realism-copy">The realism flag checks whether the transcript supports the verdict.</p>
+              </article>
+            </div>
+            <div class="demo-takeaway" id="demo-takeaway">
+              This view is designed for presenting the project argument without raw JSON.
+            </div>
+          </section>
+
+          <div class="summary-grid">
+            <article class="metric">
+              <span>Verdict</span>
+              <strong id="verdict">Waiting for analysis</strong>
+            </article>
+            <article class="metric">
+              <span>Outcome Realism</span>
+              <strong id="realism">--</strong>
+            </article>
+            <article class="metric">
+              <span>Actions</span>
+              <strong id="actions">--</strong>
+            </article>
+            <article class="metric">
+              <span>Decisions</span>
+              <strong id="decisions">--</strong>
+            </article>
+          </div>
+
+          <section class="chart-panel" aria-labelledby="components-title">
+            <div class="section-head">
+              <h2 id="components-title">Score Components</h2>
+              <button type="button" id="download-report" disabled>Download JSON</button>
+            </div>
+            <div class="bars" id="component-bars"></div>
+          </section>
+
+          <section class="comparison-panel" aria-labelledby="comparison-title">
+            <div class="section-head">
+              <h2 id="comparison-title">Meeting Type Comparison</h2>
+              <button type="button" id="run-comparison">Compare</button>
+            </div>
+            <div class="comparison-grid" id="comparison-grid">
+              <article class="comparison-card">
+                <span>Goal-Oriented</span>
+                <strong>--</strong>
+              </article>
+              <article class="comparison-card">
+                <span>Exploratory</span>
+                <strong>--</strong>
+              </article>
+            </div>
+            <div class="comparison-note" id="comparison-note">Use Compare to score this transcript under both meeting models.</div>
+          </section>
+
+          <section class="history-panel" aria-labelledby="history-title">
+            <div class="section-head">
+              <h2 id="history-title">PIS History</h2>
+              <div class="history-actions">
+                <button type="button" id="export-history">Export CSV</button>
+                <button type="button" id="clear-history">Clear</button>
+              </div>
+            </div>
+            <div class="history-stats">
+              <article>
+                <span>Runs</span>
+                <strong id="history-count">0</strong>
+              </article>
+              <article>
+                <span>Average PIS</span>
+                <strong id="history-average">--</strong>
+              </article>
+              <article>
+                <span>Best PIS</span>
+                <strong id="history-best">--</strong>
+              </article>
+            </div>
+            <canvas id="history-chart" width="900" height="220" aria-label="PIS trend chart"></canvas>
+            <div class="history-list" id="history-list"></div>
+          </section>
+
+          <section class="table-panel" aria-labelledby="speakers-title">
+            <h2 id="speakers-title">Speaker Trace</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Speaker</th>
+                    <th>Role</th>
+                    <th>Words</th>
+                    <th>Turns</th>
+                    <th>Actions</th>
+                    <th>Blockers</th>
+                    <th>Questions</th>
+                    <th>Sentiment</th>
+                  </tr>
+                </thead>
+                <tbody id="speaker-table">
+                  <tr>
+                    <td colspan="8">Run an analysis to populate speaker metrics.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="report-panel" aria-labelledby="report-title">
+            <h2 id="report-title">Report JSON</h2>
+            <pre id="report-json">{}</pre>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <section class="transcript-print" aria-hidden="true">
+    <h1>Speaker-Labeled Transcript</h1>
+    <p id="transcript-print-meta">Generated from Meeting Productivity Analyzer</p>
+    <pre id="transcript-print-text"></pre>
+  </section>
+
+  <script src="./meeting_app.js"></script>
+</body>
+</html>
